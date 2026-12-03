@@ -8,7 +8,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -42,8 +42,11 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Publish APK directly
+        uses: softprops/action-gh-release@v2
         with:
-          name: MARAM-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          tag_name: apk-${{ github.run_number }}
+          name: MARAM APK Build ${{ github.run_number }}
+          files: build/app/outputs/flutter-apk/app-release.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
